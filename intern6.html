@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Registration</title>
+<style>
+body{
+font-family:Arial;
+background:#f2f2f2;
+}
+.container{
+width:500px;
+margin:30px auto;
+background:white;
+padding:20px;
+border-radius:10px;
+}
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+button{
+padding:10px 20px;
+background:blue;
+color:white;
+border:none;
+cursor:pointer;
+}
+table{
+width:100%;
+margin-top:20px;
+border-collapse:collapse;
+}
+table,th,td{
+border:1px solid black;
+}
+th,td{
+padding:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Student Registration</h2>
+
+<input type="text" id="name" placeholder="Student Name">
+
+<input type="email" id="email" placeholder="Email">
+
+<button onclick="saveData()">Submit</button>
+
+<table>
+
+<thead>
+
+<tr>
+<th>Name</th>
+<th>Email</th>
+</tr>
+
+</thead>
+
+<tbody id="result"></tbody>
+
+</table>
+
+</div>
+
+<script>
+
+displayData();
+
+function saveData(){
+
+let name=document.getElementById("name").value;
+let email=document.getElementById("email").value;
+
+if(name=="" || email==""){
+alert("Please fill all fields");
+return;
+}
+
+let students=JSON.parse(localStorage.getItem("students")) || [];
+
+students.push({
+name:name,
+email:email
+});
+
+localStorage.setItem("students",JSON.stringify(students));
+
+document.getElementById("name").value="";
+document.getElementById("email").value="";
+
+displayData();
+
+}
+
+function displayData(){
+
+let students=JSON.parse(localStorage.getItem("students")) || "";
+
+let output="";
+
+students.forEach(function(student){
+
+output+="<tr>";
+output+="<td>"+student.name+"</td>";
+output+="<td>"+student.email+"</td>";
+output+="</tr>";
+
+});
+
+document.getElementById("result").innerHTML=output;
+
+}
+
+</script>
+
+</body>
+</html>
